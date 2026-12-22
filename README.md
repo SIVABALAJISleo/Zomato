@@ -1,92 +1,87 @@
-🍽️ Zomato Restaurant Clustering and Sentiment Analysis
-📚 Project Overview
-This project analyzes Zomato restaurant data from various cities in India to extract valuable insights about the Indian food industry. The main objectives are to cluster restaurants into segments based on their attributes and analyze customer sentiments from reviews. The insights help customers discover the best restaurants and assist businesses in identifying improvement areas.
+# Zomato Restaurant Clustering and Sentiment Analysis
 
-🎯 Problem Statement
-The project aims to analyze customer sentiments from reviews and cluster Zomato restaurants into different segments. This analysis will help customers find the best restaurants in their locality and assist the company in identifying areas for improvement. Additionally, the data provides valuable information on cuisine and costs, which can be used for cost vs. benefit analysis.
+## Project Overview
 
-📊 Data Description
-1. Zomato Restaurant Metadata:
-Name: Restaurant name
-Links: URL of the restaurant
-Cost: Estimated cost per person
-Collection: Category of restaurant (e.g., “Bar”, “Fine Dining”)
-Cuisines: Type of cuisines served
-Timings: Working hours of the restaurant
-2. Zomato Restaurant Reviews:
-Restaurant: Restaurant name
-Reviewer: Name of the reviewer
-Review: Review text
-Rating: Rating given by reviewer
-MetaData: Number of reviews and followers of the reviewer
-Time: Timestamp of review
-Pictures: Number of pictures shared with the review
-🧱 Notebook Breakdown
-Business Problem Analysis
-Understanding the problem and defining project goals.
+This project explores Zomato restaurant metadata and customer reviews to uncover patterns across the Indian dining landscape. By combining unsupervised segmentation, sentiment analysis, and content-based recommendations, it helps diners discover relevant venues while giving operators and platforms actionable insights into pricing, quality, and service gaps.
 
-Data Collection
-Loading and combining restaurant metadata and reviews.
+## Problem Statement
 
-Data Cleaning & Preprocessing
-Handling missing data, data type conversions, and merging datasets.
+The project addresses two core goals: segmenting Zomato restaurants into interpretable clusters based on attributes and pricing, and evaluating customer sentiment from review text. Together, these workflows support cost-benefit comparisons, highlight top-performing venues and cuisines, and surface operational areas needing improvement.
 
-Feature Engineering
-Creating new useful features to improve model effectiveness.
+## Data Description
 
-Exploratory Data Analysis (EDA)
-Visualizing key data insights and patterns.
+* **Restaurant Metadata**
+* `Name`: Restaurant name
+* `Links`: Direct URL to the restaurant listing
+* `Cost`: Estimated dining cost per person
+* `Collections`: Editorial or platform tags (e.g., *Bar*, *Fine Dining*)
+* `Cuisines`: Cuisines offered
+* `Timings`: Operating hours
 
-Top Restaurants in Cities
-Analyzing highest-rated restaurants across different cities.
 
-Popular Cuisines in Hyderabad
-Exploring cuisine trends specific to Hyderabad.
+* **Restaurant Reviews**
+* `Restaurant`: Associated restaurant name
+* `Reviewer`: Reviewer name
+* `Review`: Free-text customer review
+* `Rating`: Numerical rating assigned by the reviewer
+* `Metadata`: Reviewer activity details (such as review and follower counts)
+* `Time`: Review timestamp
+* `Pictures`: Count of images attached to the review
 
-Cost Distribution of Restaurants
-Analyzing how restaurant costs are spread out.
 
-Cost-Benefit Analysis
-Comparing restaurant costs with ratings to understand value.
 
-Hypotheses Generation for Clustering
-Formulating hypotheses based on visualized data.
+## Notebook Structure
 
-High Level Diagram
-Diagram
+1. **Business Problem & Scope:** Define objectives, stakeholders, and analytical deliverables.
+2. **Data Ingestion:** Load and align restaurant metadata and review datasets.
+3. **Cleaning & Preprocessing:** Resolve missing values, standardize data types, and merge records.
+4. **Feature Engineering:** Derive domain attributes to support clustering, NLP, and modeling.
+5. **Exploratory Data Analysis (EDA):** Inspect distributions, city-level leaders, Hyderabad cuisine trends, cost spread, and cost-versus-rating value.
+6. **Hypothesis Formulation:** Draft testable assumptions from visual findings prior to modeling.
+7. **Architecture Overview:** Insert the high-level pipeline diagram here.
 
-✅ Restaurant Clustering
-K-Means Clustering based on cost and ratings.
-Multi-Dimensional K-Means using various features.
-Dimensionality Reduction with Principal Component Analysis (PCA).
-Silhouette Score to evaluate clustering quality.
-Detailed exploration of clusters to extract insights.
-✅ Sentiment Analysis
-Sentiment distribution in reviews.
-Identifying key critics and influencers.
-Text preprocessing and visualization of sentiments.
-Sentiment prediction model building and evaluation.
-✅ Recommendation Model
-Built a recommendation system that suggests restaurants based on the similarity of their review content.
-Used cosine similarity to calculate a score between every pair of restaurants.
-Created a user preference profile based on past ratings to make personalized recommendations.
-✅ Conclusion
-The project successfully analyzed Zomato restaurant data to gain insights into customer sentiments and restaurant segmentation. Key findings include:
+## Modeling & Systems
 
-Identification of top-rated restaurants and popular cuisines in various cities.
-Cost-benefit analysis of dining options.
-Clustering of restaurants into distinct segments based on cost, ratings, and other features.
-Sentiment analysis of customer reviews to understand customer satisfaction and areas for improvement.
-🚀 Future Work
-Improve clustering with advanced algorithms.
-Add location and demographic data for better insights.
-Continuously update models with new data for accuracy.
-📂 Dataset Sources
-Zomato Restaurant Metadata
-Zomato Restaurant Reviews
-⚡ Technologies Used
-Programming Language: Python
-Libraries: Pandas, NumPy, Scikit-learn, Seaborn, Matplotlib, SciPy, NLTK, Gensim, SHAP
-Tools: Jupyter Notebook, Git, vscode
-📧 Contact
-Feel free to reach out if you have any questions or suggestions!
+* **Restaurant Clustering**
+* Baseline K-Means segmentation on cost and ratings
+* Multi-dimensional K-Means across engineered features
+* PCA for dimensionality reduction and visual inspection
+* Silhouette scoring and cluster profiling for actionable segments
+
+
+* **Sentiment Analysis**
+* Text preprocessing and polarity/sentiment distributions
+* Identification of high-impact reviewers and critics
+* Supervised sentiment classification and evaluation
+
+
+* **Recommendation System**
+* Review-text similarity modeling using cosine similarity
+* User preference profiles built from historical ratings for personalized suggestions
+
+
+
+## Conclusion
+
+The analysis connects restaurant pricing, cuisine mix, and review sentiment into clear operational segments—highlighting standout local options, value-for-money trade-offs, and recurring customer friction points.
+
+## Future Work
+
+* Benchmark density-based or hierarchical clustering alongside K-Means.
+* Incorporate geospatial and demographic features for finer local recommendations.
+* Add automated retraining and drift checks as new review data arrives.
+
+## Datasets
+
+* Zomato Restaurant Metadata
+* Zomato Restaurant Reviews
+
+## Tech Stack
+
+* **Language:** Python
+* **Libraries:** Pandas, NumPy, Scikit-learn, SciPy, Matplotlib, Seaborn, NLTK, Gensim, SHAP
+* **Tooling:** Jupyter Notebook, VS Code, Git
+
+## Contact
+
+Questions, feedback, or collaboration notes are welcome—feel free to reach out.
